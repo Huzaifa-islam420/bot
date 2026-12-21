@@ -7190,7 +7190,7 @@ class KeepAliveHandler(BaseHTTPRequestHandler):
         pass  # লগ স্প্যাম বন্ধ
 
 def run_keep_alive():
-    server = HTTPServer(("0.0.0.0", 8000), KeepAliveHandler)
+    server = HTTPServer(("0.0.0.0", int(os.environ.get('PORT', 8000))), KeepAliveHandler)
     server.serve_forever()
 
 if __name__ == "__main__":
